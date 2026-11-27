@@ -10,7 +10,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.formats.Instruction35c
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import org.ungoogled.patches.maps.microg.MicrogSelection
 import org.ungoogled.patches.maps.ui.customization.accountSheet
 import org.ungoogled.patches.maps.ui.mapsId
 import org.ungoogled.patches.shared.Constants.COMPATIBILITY_MAPS
@@ -35,13 +34,12 @@ private const val HELP_AND_FEEDBACK_VE = 90538
 val trimAccountMenuPatch = bytecodePatch(
     name = "Trim account menu",
     description = "Removes Your Timeline, Location sharing, Your data in Maps and Help & feedback " +
-        "from the account sheet. Left out with Add microG-RE support, whose account features need them.",
+        "from the account sheet, also with Add microG-RE support.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_MAPS)
 
     execute {
-        if (MicrogSelection.replaces(this, "Trim account menu")) return@execute
         val doomed = mapOf(
             "Your Timeline" to mapsId(ResourceType.STRING, "YOUR_TIMELINE"),
             "Location sharing" to mapsId(ResourceType.STRING, "LOCATION_SHARING_FEATURE_TITLE_VARIANT_LOCATION_SHARING"),

@@ -71,3 +71,4 @@ CÃ¡c thay Ä‘á»•i dÆ°á»›i Ä‘Ã¢y lÃ  **chÆ°a commit** (working tree) táº¡i thá»i 
 - `patches/build.gradle.kts`: name/author/source/contact/website ? `ivluca` / `ivluca/maps-morphe-patches`; mô t? rút g?n ch? còn Maps.
 - `.github/ISSUE_TEMPLATE/*`: d?i liên k?t sang repo ivluca.
 - `README.md`: vi?t l?i cho b?n fork ch? có Google Maps (17 patch còn l?i).
+- `account/trim/TrimAccountMenuPatch.kt`: b? di?u ki?n b? qua khi b?t Add microG-RE, nên Trim luôn ?n Your Timeline, Location sharing, Your data in Maps, Help & feedback.
