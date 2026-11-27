@@ -34,7 +34,7 @@ Select Google Maps inside Morphe Manager, follow all instructions shown.
 | Remove sign-in prompts | Removes Google's sign-in prompts: the first-launch "Make it your map" page, the search screen's "Tired of typing?" card and the account sheet's "Sign in" pill. Tapping "Your profile" (or the pill, where it still shows) answers with a "Can't sign in" toast instead of nothing. With Add microG-RE support, which signs in, only the first-launch page and the card go. |
 | Remove telemetry | Points the Firebase Installations and Play services compliance check-ins at an unresolvable host, turns Firebase Analytics off, stops every ad impression and click ping from being sent, and deregisters Google's logging, performance-monitoring, survey and Location History libraries and the on-device federated-learning services. With Add microG-RE support, Firebase Installations and Location History are left alone, so Timeline, account sync and push messages keep working. |
 | Review counts in navigation search | Places found while navigating show their review count next to the rating. |
-| Trim account menu | Removes Your Timeline, Location sharing, Your data in Maps and Help & feedback from the account sheet. Also applied with Add microG-RE support. |
+| Trim account menu | Removes Your Timeline, Location sharing, Your data in Maps, Help & feedback, Personalization, Connected media apps, and Incognito mode from the account sheet. Also applied with Add microG-RE support. |
 | Zoom controls in navigation | Adds +, − and reset tiles during turn-by-turn that change the navigation zoom while the camera keeps following the car. |
 
 ## Building

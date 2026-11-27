@@ -1,4 +1,4 @@
-# FORK-LOG — nhật ký thay đổi so với upstream
+﻿# FORK-LOG — nhật ký thay đổi so với upstream
 
 File này dùng để đồng bộ với fork cha (upstream) khi có bản cập nhật.
 
@@ -67,8 +67,14 @@ Các thay đổi dưới đây là **chưa commit** (working tree) tại thời 
 - `README.md`, `patches-list.json`, `patches-bundle.json`, `docs/APK-SOURCES.md` và `.github/scripts/*` vẫn còn nội dung của các app/patch cũ.
 - `PATCH-LIST.md` là danh sách checkbox dùng để chọn patch; có thể xóa.
 
-### 6. �?i t�n v� README (c�ng ng�y)
-- `patches/build.gradle.kts`: name/author/source/contact/website ? `ivluca` / `ivluca/maps-morphe-patches`; m� t? r�t g?n ch? c�n Maps.
-- `.github/ISSUE_TEMPLATE/*`: d?i li�n k?t sang repo ivluca.
-- `README.md`: vi?t l?i cho b?n fork ch? c� Google Maps (17 patch c�n l?i).
-- `account/trim/TrimAccountMenuPatch.kt`: b? di?u ki?n b? qua khi b?t Add microG-RE, n�n Trim lu�n ?n Your Timeline, Location sharing, Your data in Maps, Help & feedback.
+### 6. �?i t�n v� README (c�ng ng�y)
+- `patches/build.gradle.kts`: name/author/source/contact/website ? `ivluca` / `ivluca/maps-morphe-patches`; m� t? r�t g?n ch? c�n Maps.
+- `.github/ISSUE_TEMPLATE/*`: d?i li�n k?t sang repo ivluca.
+- `README.md`: vi?t l?i cho b?n fork ch? c� Google Maps (17 patch c�n l?i).
+- `account/trim/TrimAccountMenuPatch.kt`: b? di?u ki?n b? qua khi b?t Add microG-RE, n�n Trim lu�n ?n Your Timeline, Location sharing, Your data in Maps, Help & feedback.
+
+### 7. Thêm ẩn Cá nhân hoá, Ứng dụng kết nối, và Chế độ ẩn danh vào Trim account menu
+- `account/trim/TrimAccountMenuPatch.kt`:
+  - Ẩn **Cá nhân hoá** (`PERSONALIZATION`): tìm lệnh thêm vào danh sách sau khi tải chuỗi `PERSONALIZATION` trong builder của account sheet, thay bằng `nop`.
+  - Ẩn **Các ứng dụng nội dung có thể kết nối** (`CONNECTED_CONTENT_APPS`): tìm phương thức của `Loof` xử lý mục này và biến lệnh `List.add` thành `nop`.
+  - Ẩn nút **Bật Chế độ ẩn danh** (`og_turn_on_incognito_mode`): tìm class khởi tạo Incognito action của OneGoogle (`Lbrhu`), tại `Lbrhr;-><init>` ép cờ kích hoạt incognito (`Lbrgd;->h`) về `0` (`const/4 vReg, 0x0`) để OneGoogle luôn nhảy sang nhánh action rỗng (stub action), triệt tiêu hoàn toàn nút ẩn danh.
