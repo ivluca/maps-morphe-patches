@@ -9,7 +9,7 @@ import org.w3c.dom.Document
 import org.w3c.dom.Element
 
 private const val STOCK_PACKAGE = "com.google.android.apps.maps"
-private const val UNGOOGLED_PACKAGE = "org.ungoogled.android.apps.maps"
+private const val UNGOOGLED_PACKAGE = "org.google.android.apps.gmaps"
 /** microG Maps' own, so it installs beside Ungoogled Maps. */
 private const val MICROG_PACKAGE = "org.ungoogled.android.apps.maps.microg"
 
@@ -74,9 +74,8 @@ val changePackageNamePatch = resourcePatch(
         key = "packageName",
         default = UNGOOGLED_PACKAGE,
         title = "Package name",
-        description = "The package name to install under. Must be a valid Android package name. Left at " +
-            "$UNGOOGLED_PACKAGE, Add microG-RE support installs under $MICROG_PACKAGE instead and Add original " +
-            "microG support keeps $STOCK_PACKAGE.",
+        description = "The package name to install under. Must be a valid Android package name. Defaults to " +
+            "$UNGOOGLED_PACKAGE.",
         required = true,
     ) {
         it != null && it.matches(Regex("^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+$"))
@@ -87,7 +86,7 @@ val changePackageNamePatch = resourcePatch(
         val microg = MicrogSelection.builds(this, "Change package name")
         // Original microG vouches for Maps by its own package name and Google's certificate.
         if (MicrogSelection.original(this)) return@execute
-        val new = packageName.value!!.let { if (microg && it == UNGOOGLED_PACKAGE) MICROG_PACKAGE else it }
+        val new = packageName.value!!
         val counts = linkedMapOf<String, Int>()
         fun rename(element: Element, attribute: String, separators: String = ".", what: String = attribute): Boolean {
             val value = element.getAttribute(attribute)
