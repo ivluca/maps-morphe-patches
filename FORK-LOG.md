@@ -78,3 +78,10 @@ Các thay đổi dưới đây là **chưa commit** (working tree) tại thời 
   - Ẩn **Cá nhân hoá** (`PERSONALIZATION`): tìm lệnh thêm vào danh sách sau khi tải chuỗi `PERSONALIZATION` trong builder của account sheet, thay bằng `nop`.
   - Ẩn **Các ứng dụng nội dung có thể kết nối** (`CONNECTED_CONTENT_APPS`): tìm phương thức của `Loof` xử lý mục này và biến lệnh `List.add` thành `nop`.
   - Ẩn nút **Bật Chế độ ẩn danh** (`og_turn_on_incognito_mode`): tìm class khởi tạo Incognito action của OneGoogle (`Lbrhu`), tại `Lbrhr;-><init>` ép cờ kích hoạt incognito (`Lbrgd;->h`) về `0` (`const/4 vReg, 0x0`) để OneGoogle luôn nhảy sang nhánh action rỗng (stub action), triệt tiêu hoàn toàn nút ẩn danh.
+
+### 8. Xóa hoàn toàn patch Power saving mode và mục Power Saving Options
+- Xóa thư mục patches/.../maps/ui/powersaving/ (PowerSavingModePatch.kt):
+  - Xóa triệt để tính năng Power saving mode.
+  - Hàng **Power Saving Options** (uaPowerRow) trên account sheet bị loại bỏ hoàn toàn.
+- Xóa thư mục patches/.../maps/ui/refreshrate/ (FrameRateHooks.kt): patch nội bộ này trước đây dùng chung cho 120 refresh rate và Power saving mode, nay không còn ai sử dụng nên xóa dọn dẹp.
+- Cập nhật README.md: loại bỏ hàng Power saving mode (còn lại 16 patch).
