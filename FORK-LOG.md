@@ -85,3 +85,48 @@ Các thay đổi dưới đây là **chưa commit** (working tree) tại thời 
   - Hàng **Power Saving Options** (uaPowerRow) trên account sheet bị loại bỏ hoàn toàn.
 - Xóa thư mục patches/.../maps/ui/refreshrate/ (FrameRateHooks.kt): patch nội bộ này trước đây dùng chung cho 120 refresh rate và Power saving mode, nay không còn ai sử dụng nên xóa dọn dẹp.
 - Cập nhật README.md: loại bỏ hàng Power saving mode (còn lại 16 patch).
+
+### 9. Thêm Trim navigation tabs và Trim saved tab
+- `home/TrimNavigationTabsPatch.kt` (`Trim navigation tabs`, mặc định bật):
+  - Ẩn tab **+ Đóng góp** (Contribute, `0x7f14082c`) và tab **Doanh nghiệp** (Merchant, `0x7f141267`) khỏi thanh điều hướng dưới cùng.
+  - Tìm phương thức dựng thanh điều hướng `Lagpv;->a` bằng cặp resource ID, ép cờ kiểm tra `Set.contains` (`move-result`) thành `0` (`const/4 vReg, 0x0`) để app bỏ qua việc khởi tạo hai tab này, giữ lại nguyên vẹn các tab Khám phá, Đi lại và Đã lưu.
+- `saved/TrimSavedTabPatch.kt` (`Trim saved tab`, mặc định bật):
+  - Dọn dẹp sạch tab Đã lưu (Saved / You), chỉ giữ lại duy nhất phần **Danh sách của bạn** (Your lists).
+  - Loại bỏ hoàn toàn:
+    1. **Đã lưu gần đây** (Recently saved, `Larqj`).
+    2. **Đã ghé thăm** & **Khám phá Dòng thời gian** (Visited / Timeline, `Larqs`).
+    3. **Nhà riêng / Nơi làm việc** & **Địa điểm gần đây của bạn** (Home/Work & Recent places, `Larja`).
+  - Tìm phương thức `Larqk;->a` (phương thức xây dựng danh sách các khối hiển thị cho RecyclerView `saved_tab_content`) và biến cả 7 lệnh thêm (`bwzs;->i`) của 3 thành phần này thành `nop`.
+- Cập nhật README.md: thêm 2 patch mới vào bảng danh sách (tổng cộng 18 patch).
+
+### 10. Đổi tên app mặc định thành Maps
+- `resources/ChangeAppNamePatch.kt`: đổi tên mặc định `GMaps` → **`Maps`**. Giữ nguyên tên patch là `Change app name`.
+- Cập nhật `README.md` và `PATCH-LIST.md`.
+
+### 11. Cải tiến Trim saved tab: nhận diện động không phụ thuộc tên obfuscation
+- `saved/TrimSavedTabPatch.kt`:
+  - Trước đây: hardcode tên class bị obfuscate bởi R8 (`Larqj;`, `Larqs;`, `Larja;`), khiến patcher trên thiết bị thật (như Xiaomi 24094RAD4G chạy APK split) báo lỗi `Saved tab content builder method not found`.
+  - Khắc phục:
+    1. Nhận diện động các class thuộc module "Danh sách của bạn" thông qua resource string IDs (`SAVED_TAB_YOUR_LISTS_MODULE_TITLE`, `SAVED_TAB_YOUR_LISTS_MODULE_NEW_LIST_BUTTON_LABEL`).
+    2. Định vị method builder của Saved tab bằng việc kết hợp gọi `ImmutableList.builder()` và `new-instance` của các class Your Lists.
+    3. Tìm chính xác 22 lệnh `add(Object)` của builder và nop 7 lệnh thêm của 3 thành phần rác (Recently saved, Visited/Timeline, Home/Work & Recent places), xác thực chéo cấu trúc bytecode trước khi patch.
+  - Patch build thành công và hoạt động ổn định trên mọi kiến trúc APK.
+
+### 12. Thêm 4 patch mới: Deep Links, Ẩn Voice & Lens, Chặn Review Prompts, Chặn Local Guides Prompts (2026-11-29)
+- **Support deep links** (`resources/SupportDeepLinksPatch.kt`):
+  - Xóa thuộc tính `android:autoVerify="true"` khỏi tất cả các web `intent-filter` trong `AndroidManifest.xml`, khắc phục lỗi Android 12+ chặn mở liên kết web (maps.google.com, goo.gl) do app bị đổi chữ ký/tên gói. Cho phép kích hoạt "Mở theo mặc định" trong Cài đặt ứng dụng của Android.
+  - Thêm hỗ trợ schema `comgooglemaps` và `comgooglemaps-x-callback` vào intent-filter `geo:`.
+- **Hide voice and lens buttons** (`search/HideVoiceAndLensButtonsPatch.kt`):
+  - Ẩn nút Micro (Voice Search) và nút Google Lens trên thanh tìm kiếm (Omnibox).
+  - Tìm chính xác các component `ModSearchOmniboxMicrophoneLayout` và `ModSearchOmniboxLiveViewEntryLayout`, vô hiệu hoá cờ hiển thị (`visible = false`) trong bộ dựng giao diện của `Lbhxb`.
+  - Đồng thời ẩn nút micro trong `SearchView` (`search_voice_btn`).
+- **Block review prompts** (`misc/BlockReviewPromptsPatch.kt`):
+  - Chặn các thông báo và popup nhắc nhở đánh giá địa điểm ("Bạn thấy địa điểm này thế nào?", "Đánh giá & nhận xét", lời nhắc sau khi rời địa điểm).
+  - Gỡ bỏ các broadcast receiver đánh giá trong `AndroidManifest.xml` (`ReviewAtAPlaceNotificationUpdater`, `ReviewAtAPlaceNotificationDidntGoHereActionBroadcastReceiver`).
+  - Short-circuit `onReceive` và `AtAPlaceNotificationWorkScheduler.scheduleWork`.
+- **Block Local Guides prompts** (`misc/BlockLocalGuidesPromptsPatch.kt`):
+  - Vô hiệu hoá các popup đề xuất tham gia chương trình Local Guides, thông báo điểm thưởng và popup chúc mừng thăng cấp Local Guides.
+  - Định vị và ngắt các hàm dựng hiển thị liên quan đến `AWARD_NEW_LOCAL_GUIDE_LEVEL`, `EARNED_LOCAL_GUIDES_POINTS`, `LOCAL_GUIDE_LEARN_MORE`, và các achievement state `LocalGuideLevelUpAchievementState`, `ReachedLocalGuideLevelAchievementState`.
+- **Khôi phục Search Chips**: Giữ nguyên thanh gợi ý danh mục tìm kiếm theo yêu cầu của người dùng.
+- Tổng số bản vá hiện tại: **22 bản vá**.
+

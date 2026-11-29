@@ -28,8 +28,17 @@ Mặc định `[x]` = giữ lại.
 
 ## Làm sạch
 - [x] Hide ads and clutter — ẩn quảng cáo, phần rối mắt
+- [x] Trim navigation tabs — loại bỏ tab Đóng góp & Doanh nghiệp ở thanh điều hướng dưới
+- [x] Trim saved tab — loại bỏ Đã lưu gần đây, Đã ghé thăm/Dòng thời gian, Nhà riêng/Nơi làm việc & Địa điểm gần đây
+- [x] Hide voice and lens buttons — ẩn nút Micro (Voice Search) & Google Lens trên thanh tìm kiếm
+- [x] Block review prompts — chặn popup / thông báo nhắc đánh giá địa điểm (Review Prompts)
+- [x] Block Local Guides prompts — tắt popup đề xuất tham gia Local Guides, điểm thưởng
 - [x] Remove permissions — bỏ quyền không cần
 - [x] Remove telemetry — bỏ telemetry
+
+## Deep Links & Tiện ích
+- [x] Support deep links — hỗ trợ mở liên kết bản đồ mặc định (maps.google.com, goo.gl, comgooglemaps)
+- [x] Review counts in navigation search — hiện số đánh giá khi tìm trong lúc dẫn đường
 
 ## Giao diện
 - [x] Black theme — giao diện đen -> Xóa
@@ -50,5 +59,5 @@ Mặc định `[x]` = giữ lại.
 - [x] Waze alerts — cảnh báo Waze -> Xóa
 
 ## Đổi tên / gói
-- [x] Change app name — đổi tên app -> Đổi thành GMaps
+- [x] Change app name — đổi tên app -> Đổi thành Maps
 - [x] Change package name — đổi tên gói -> Hiện tại là gì?

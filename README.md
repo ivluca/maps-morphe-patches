@@ -1,45 +1,57 @@
-<h1><img width="100" src="docs/icons/avatar.png" alt="ivluca patches" align="absmiddle"> ivluca patches</h1>
+# ivluca patches
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Built for Morphe](https://img.shields.io/badge/Built%20for-Morphe-1E5AA8?style=flat-square)](https://morphe.software)
 
-Morphe patches for **Google Maps** only: de-Googling, privacy and UI tweaks, with microG-RE support. The patched app installs as **GMaps** (`org.google.android.apps.gmaps`) beside stock Maps.
+Morphe patches for **Google Maps** focusing on de-Googling, privacy enhancements, UI cleanups, and microG-RE support.
 
-This is a fork of [bearinmindcat/morphe-patches](https://github.com/bearinmindcat/morphe-patches), trimmed down to Google Maps. See [FORK-LOG.md](FORK-LOG.md) for what changed.
+The patched app installs as **Maps** (`org.google.android.apps.gmaps`) alongside the stock app.
 
-Install Morphe Manager if you have not yet: https://morphe.software
+---
 
-[Click here to add ivluca patches to Morphe Manager](https://morphe.software/add-source?github=ivluca/maps-morphe-patches)
+## Installation
 
-Select Google Maps inside Morphe Manager, follow all instructions shown.
+1. Install **[Morphe Manager](https://morphe.software)**.
+2. [Add this repository to Morphe Manager](https://morphe.software/add-source?github=ivluca/maps-morphe-patches) (or add `ivluca/maps-morphe-patches` manually under Sources).
+3. Select **Google Maps**, choose desired patches, and patch the APK.
+
+> **Supported version:** Google Maps `26.44.06.1006895251` (APKM, minSdk 29).
+
+---
 
 ## Patches
 
-**Supported version:** Google Maps 26.44.06.1006895251 (APKM, minSdk 29). Patches are pinned to this exact build because Maps is R8-obfuscated.
-
 | Patch | Description |
-|----------|----------------|
-| Account sheet cleanup | Removes the "More from this app" label from the account sheet, and keeps the sheet open when you come back from Settings or Customization or tap "Your profile", instead of dropping back to the map. |
-| Add microG-RE support | Builds microG Maps, a separate app that signs in to your Google account through microG-RE (MicroG-RE or ReVanced GmsCore). Not for root installs. |
-| Better offline maps | Reworks the offline area picker: zooming out really selects more instead of being shrunk to Google's size cap, the box can be resized by dragging its edges and corners, a large area is split into several downloads whose true total size is shown, and areas already downloaded are drawn on the map. Can be turned off on the Customization screen. |
-| Bypass Play Services checks | Makes Maps' bundled Play services signature and availability checks always pass, so it runs re-signed and with Play services disabled or absent, and lets it load tiles, search and routing by sending Google's own package and certificate in the identity headers the Maps backend checks. Where Play services or Android Auto rejects the re-signed app, Maps degrades instead of crashing. Also skips Google's "isn't Play Protect certified" page, and with no Play services at all uses Android's own Cronet so the map still loads. |
-| Change app name | Sets the launcher and in-app app name. |
-| Change package name | Installs alongside stock Google Maps under its own package name. On by default, because stock Maps comes built into most phones and cannot be replaced by a patched copy. |
-| Customization screen | Adds a Customization row under Settings on the account sheet and at the top of Settings, with switches for the patches here that can be turned back off inside the app. |
-| Hide ads and clutter | Hides promoted map pins (on the map, in search results and along a route) and "Sponsored" search results, Gemini's AI summaries ("Know before you go" and the review summary), the row of businesses under an address on its place sheet, the home tab's Explore feed, the Explore / Contribute / You tabs and the share sheet Maps opens on a screenshot. Each can be switched back on on the Customization screen. |
-| Legacy icon | Uses the flat multicolour pin Maps had before the 2025 gradient icon as the launcher icon and on the screen Maps opens with. |
-| Map region | Adds a Customization option to pick the country the map's names and borders are shown for. |
-| Remove permissions | Removes permissions that only serve Google-account features or Google's data collection: background location, physical activity, contacts, microphone (voice search stops working), camera (Lens and Live View stop working), car speed, advertising ID, push messages and Google services settings. Also applied with Add microG-RE support. |
-| Remove sign-in prompts | Removes Google's sign-in prompts: the first-launch "Make it your map" page, the search screen's "Tired of typing?" card and the account sheet's "Sign in" pill. Tapping "Your profile" (or the pill, where it still shows) answers with a "Can't sign in" toast instead of nothing. With Add microG-RE support, which signs in, only the first-launch page and the card go. |
-| Remove telemetry | Points the Firebase Installations and Play services compliance check-ins at an unresolvable host, turns Firebase Analytics off, stops every ad impression and click ping from being sent, and deregisters Google's logging, performance-monitoring, survey and Location History libraries and the on-device federated-learning services. With Add microG-RE support, Firebase Installations and Location History are left alone, so Timeline, account sync and push messages keep working. |
-| Review counts in navigation search | Places found while navigating show their review count next to the rating. |
-| Trim account menu | Removes Your Timeline, Location sharing, Your data in Maps, Help & feedback, Personalization, Connected media apps, and Incognito mode from the account sheet. Also applied with Add microG-RE support. |
-| Zoom controls in navigation | Adds +, − and reset tiles during turn-by-turn that change the navigation zoom while the camera keeps following the car. |
+|---|---|
+| **Account sheet cleanup** | Keeps account sheet open after visiting Settings; removes unnecessary clutter |
+| **Add microG-RE support** | Enables Google account login via microG-RE / GmsCore |
+| **Better offline maps** | Removes area size limit and outlines downloaded regions on the map |
+| **Block Local Guides prompts** | Disables Local Guides program invites, points/level-up popups, and contribution prompts |
+| **Block review prompts** | Blocks place review reminders, 'Rate and review' notifications, and post-visit review nudges |
+| **Bypass Play Services checks** | Allows Maps to run re-signed without Google Play Services |
+| **Change app name** | Sets custom launcher & in-app name (Maps) |
+| **Change package name** | Uses custom package name to install alongside stock Google Maps |
+| **Customization screen** | Adds an in-app menu in Settings to toggle patches on/off |
+| **Hide ads and clutter** | Hides promoted pins, sponsored results, Gemini AI summaries, and clutter tabs |
+| **Hide voice and lens buttons** | Hides Voice Search (Microphone) and Google Lens buttons on the search bar |
+| **Legacy icon** | Restores the classic multicolor map pin icon |
+| **Map region** | Allows picking a custom country region for map labels and borders |
+| **Remove permissions** | Removes background location, tracking, and non-essential permissions |
+| **Remove sign-in prompts** | Suppresses intrusive sign-in popups and prompts |
+| **Remove telemetry** | Blocks Firebase Analytics, crash logging, and Google tracking pings |
+| **Review counts in navigation search** | Displays review count alongside ratings during navigation search |
+| **Support deep links** | Removes autoVerify to allow opening map links (maps.google.com, goo.gl) by default, and adds comgooglemaps scheme support |
+| **Trim account menu** | Removes Timeline, Location sharing, and data items from account menu |
+| **Trim navigation tabs** | Hides Contribute and Merchant tabs from the bottom navigation bar |
+| **Trim saved tab** | Removes recent clutter and shortcuts, keeping only your lists |
+| **Zoom controls in navigation** | Adds +, −, and reset zoom buttons during turn-by-turn navigation |
+
+---
 
 ## Building
 
-```
+```bash
 ./gradlew :patches:buildAndroid
 ```
 
-The patch bundle (`.mpp`) is written to `patches/build/libs/`. Building needs a GitHub token (`gpr.user` / `gpr.key` or `GITHUB_TOKEN`) to download the Morphe plugin.
+The compiled patch bundle (`.mpp`) will be output to `patches/build/libs/`. Building requires a GitHub token with package read permissions (`GITHUB_TOKEN` or `gpr.user`/`gpr.key`).
