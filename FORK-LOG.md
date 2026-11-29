@@ -137,3 +137,12 @@ Các thay đổi dưới đây là **chưa commit** (working tree) tại thời 
   3. Gỡ bỏ `BlockLocalGuidesPromptsPatch.kt`: Patch này can thiệp trực tiếp vào các hàm `@Composable` của Jetpack Compose (`Laenw;->J`, `Laenw;->Q`), làm hỏng cây Composer của Compose gây ra crash / vòng lặp recomposition vô tận và màn hình trắng. Thực tế khi đã xóa tab `+ Đóng góp` (`TrimNavigationTabsPatch`) và chặn thông báo đánh giá, popup mời Local Guides không còn điều kiện để xuất hiện.
 - Tổng số bản vá hiện tại: **21 bản vá**.
 
+### 14. Khắc phục dứt điểm crash khi khởi động (CurvularInflater / bsfk.a:254) (2026-11-29)
+- **Nguyên nhân crash (`bsfk.a:254` - "Maps bị buộc đóng do lỗi nội bộ")**:
+  - `HideVoiceAndLensButtonsPatch` trước đó can thiệp vào bytecode của `ModSearchOmniboxMicrophoneLayout` (`Lohd`) và `ModSearchOmniboxLiveViewEntryLayout` (`Lohc`), đổi tham số khởi tạo `Lbhkk;-><init>(..., Z, ...)` thành `false`.
+  - Tham số này khiến `Lbhkk.d` bị gán `null`. Khi bộ dựng UI `CurvularInflater` (`bsfk.a`) duyệt qua cây giao diện lúc khởi động app, nó gặp node thiếu thuộc tính và ném `IllegalStateException: Internal error, child type not supported: null`, gây crash văng app ngay tức thì khi mở Maps.
+- **Giải pháp xử lý triệt để**:
+  - Chuyển đổi `HideVoiceAndLensButtonsPatch` thành **Resource Patch** thuần tuý.
+  - Thay vì can thiệp vào bytecode nội bộ của khung dựng UI `CurvularInflater`, patch tìm và thay thế các vector drawable của Micro và Google Lens (`gs_google_lens_2_vd_theme_24`, `gs_mic_detect_auto_vd_theme_24`, `abc_ic_voice_search_api_material`, `ic_color_mic`, `ic_mic`) thành vector trong suốt kích thước 1x1.
+  - Loại bỏ hoàn toàn mọi can thiệp vào bytecode, giữ nguyên vẹn 100% cấu trúc cây View Hierarchy của Maps, giải quyết triệt để lỗi crash lúc khởi động trong khi vẫn ẩn hoàn toàn các biểu tượng Micro và Lens trên thanh tìm kiếm.
+
