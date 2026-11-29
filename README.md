@@ -43,6 +43,7 @@ The patched app installs as **Maps** (`org.google.android.apps.gmaps`) alongside
 | **Trim account menu** | Removes Timeline, Location sharing, and data items from account menu |
 | **Trim navigation tabs** | Hides Contribute and Merchant tabs from the bottom navigation bar |
 | **Trim saved tab** | Removes recent clutter and shortcuts, keeping only your lists |
+| **Trim search chips** | Removes unwanted category chips (Restaurants, Hotels, Attractions, Bars, EV Charging, Museums), keeping Coffee, Gas, Groceries, Parks, Pharmacies, and ATMs |
 | **Zoom controls in navigation** | Adds +, −, and reset zoom buttons during turn-by-turn navigation |
 
 ---

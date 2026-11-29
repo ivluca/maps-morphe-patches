@@ -31,6 +31,7 @@ Mặc định `[x]` = giữ lại.
 - [x] Trim navigation tabs — loại bỏ tab Đóng góp & Doanh nghiệp ở thanh điều hướng dưới
 - [x] Trim saved tab — loại bỏ Đã lưu gần đây, Đã ghé thăm/Dòng thời gian, Nhà riêng/Nơi làm việc & Địa điểm gần đây
 - [x] Hide voice and lens buttons — ẩn nút Micro (Voice Search) & Google Lens trên thanh tìm kiếm
+- [x] Trim search chips — loại bỏ danh mục không cần thiết trên thanh tìm kiếm (Nhà hàng, Khách sạn, Điểm tham quan, Quán bar, Trạm sạc xe điện, Bảo tàng) và giữ lại Cà phê, Xăng, Tạp hoá, Công viên, Hiệu thuốc, ATM
 - [x] Block review prompts — chặn popup / thông báo nhắc đánh giá địa điểm (Review Prompts)
 - [x] Remove permissions — bỏ quyền không cần
 - [x] Remove telemetry — bỏ telemetry

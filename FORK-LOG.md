@@ -146,3 +146,17 @@ Các thay đổi dưới đây là **chưa commit** (working tree) tại thời 
   - Thay vì can thiệp vào bytecode nội bộ của khung dựng UI `CurvularInflater`, patch tìm và thay thế các vector drawable của Micro và Google Lens (`gs_google_lens_2_vd_theme_24`, `gs_mic_detect_auto_vd_theme_24`, `abc_ic_voice_search_api_material`, `ic_color_mic`, `ic_mic`) thành vector trong suốt kích thước 1x1.
   - Loại bỏ hoàn toàn mọi can thiệp vào bytecode, giữ nguyên vẹn 100% cấu trúc cây View Hierarchy của Maps, giải quyết triệt để lỗi crash lúc khởi động trong khi vẫn ẩn hoàn toàn các biểu tượng Micro và Lens trên thanh tìm kiếm.
 
+### 15. Thêm bản vá Trim search chips: loại bỏ các danh mục không cần thiết trên thanh tìm kiếm (2026-11-30)
+- **Trim search chips** (`search/TrimSearchChipsPatch.kt`):
+  - Nhận diện phương thức nạp/dựng danh mục tìm kiếm (`AddCategoryChipFingerprint` thông qua chuỗi hằng số đặc trưng `"CategoricalType %s is missing from CATEGORICAL_TYPE_TO_METADATA."` trong `Lbesu;->ad`).
+  - Lọc bỏ chính xác 6 danh mục theo yêu cầu:
+    1. **Nhà hàng (Restaurants)** (`RESTAURANTS`)
+    2. **Khách sạn (Hotels)** (`HOTELS`)
+    3. **Điểm tham quan (Things to do / Attractions)** (`ATTRACTIONS`)
+    4. **Quán bar (Bars)** (`BARS`)
+    5. **Trạm sạc xe điện (EV Charging)** (`ELECTRIC_VEHICLE_CHARGING`)
+    6. **Bảo tàng (Museums)** (`MUSEUMS`)
+  - Giữ lại đầy đủ các danh mục thiết yếu: **Cà phê (Coffee)**, **Trạm xăng (Gas)**, **Tạp hoá (Groceries)**, **Công viên (Parks)**, **Hiệu thuốc (Pharmacies)**, **Cây ATM (ATMs)** và nút **Thêm (More)**.
+  - Short-circuit an toàn (`return-void`) ở đầu phương thức appender độc lập, hoàn toàn không ảnh hưởng luồng render View hay gây lỗi rỗng cho `CurvularInflater`.
+- Tổng số bản vá hiện tại: **22 bản vá**.
+
