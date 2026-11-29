@@ -32,7 +32,6 @@ Mặc định `[x]` = giữ lại.
 - [x] Trim saved tab — loại bỏ Đã lưu gần đây, Đã ghé thăm/Dòng thời gian, Nhà riêng/Nơi làm việc & Địa điểm gần đây
 - [x] Hide voice and lens buttons — ẩn nút Micro (Voice Search) & Google Lens trên thanh tìm kiếm
 - [x] Block review prompts — chặn popup / thông báo nhắc đánh giá địa điểm (Review Prompts)
-- [x] Block Local Guides prompts — tắt popup đề xuất tham gia Local Guides, điểm thưởng
 - [x] Remove permissions — bỏ quyền không cần
 - [x] Remove telemetry — bỏ telemetry
 

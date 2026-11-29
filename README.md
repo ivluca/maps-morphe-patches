@@ -26,7 +26,6 @@ The patched app installs as **Maps** (`org.google.android.apps.gmaps`) alongside
 | **Account sheet cleanup** | Keeps account sheet open after visiting Settings; removes unnecessary clutter |
 | **Add microG-RE support** | Enables Google account login via microG-RE / GmsCore |
 | **Better offline maps** | Removes area size limit and outlines downloaded regions on the map |
-| **Block Local Guides prompts** | Disables Local Guides program invites, points/level-up popups, and contribution prompts |
 | **Block review prompts** | Blocks place review reminders, 'Rate and review' notifications, and post-visit review nudges |
 | **Bypass Play Services checks** | Allows Maps to run re-signed without Google Play Services |
 | **Change app name** | Sets custom launcher & in-app name (Maps) |

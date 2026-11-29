@@ -128,5 +128,12 @@ Các thay đổi dưới đây là **chưa commit** (working tree) tại thời 
   - Vô hiệu hoá các popup đề xuất tham gia chương trình Local Guides, thông báo điểm thưởng và popup chúc mừng thăng cấp Local Guides.
   - Định vị và ngắt các hàm dựng hiển thị liên quan đến `AWARD_NEW_LOCAL_GUIDE_LEVEL`, `EARNED_LOCAL_GUIDES_POINTS`, `LOCAL_GUIDE_LEARN_MORE`, và các achievement state `LocalGuideLevelUpAchievementState`, `ReachedLocalGuideLevelAchievementState`.
 - **Khôi phục Search Chips**: Giữ nguyên thanh gợi ý danh mục tìm kiếm theo yêu cầu của người dùng.
-- Tổng số bản vá hiện tại: **22 bản vá**.
+- Tổng số bản vá hiện tại: **21 bản vá**.
+
+### 13. Sửa lỗi màn hình trắng / crash khi khởi động (2026-11-29)
+- **Khắc phục lỗi màn hình trắng và crash khi mở app**:
+  1. `HideVoiceAndLensButtonsPatch.kt`: Gỡ bỏ đoạn can thiệp vào `SearchView.<init>` (`search_voice_btn`), đoạn này trước đó thay ID thành `0x0` khiến `findViewById(0)` trả về `null` dẫn đến `NullPointerException` ngay khi khởi tạo giao diện bản đồ. Nút Micro và Lens trên thanh tìm kiếm được ẩn hoàn toàn và an toàn qua cờ hiển thị (`visible = false`) của component Omnibox.
+  2. `BlockReviewPromptsPatch.kt`: Gỡ bỏ can thiệp bytecode vào `scheduleWork` và getter chuỗi `Lbaor;->c()`. Giữ lại phần gỡ bỏ broadcast receiver trong `AndroidManifest.xml` và ngắt `onReceive`, đảm bảo an toàn tuyệt đối 100% không ảnh hưởng luồng khởi tạo app.
+  3. Gỡ bỏ `BlockLocalGuidesPromptsPatch.kt`: Patch này can thiệp trực tiếp vào các hàm `@Composable` của Jetpack Compose (`Laenw;->J`, `Laenw;->Q`), làm hỏng cây Composer của Compose gây ra crash / vòng lặp recomposition vô tận và màn hình trắng. Thực tế khi đã xóa tab `+ Đóng góp` (`TrimNavigationTabsPatch`) và chặn thông báo đánh giá, popup mời Local Guides không còn điều kiện để xuất hiện.
+- Tổng số bản vá hiện tại: **21 bản vá**.
 

@@ -96,33 +96,6 @@
       "options": []
     },
     {
-      "name": "Block Local Guides prompts",
-      "description": "Disables Local Guides program invites, points and level-up popups, and contribution prompts.",
-      "default": true,
-      "category": null,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.google.android.apps.maps",
-          "name": "Google Maps",
-          "description": null,
-          "apkFileType": "APKM",
-          "appIconColor": "#FFFFFF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "26.44.06.1006895251",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": 29,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
       "name": "Block review prompts",
       "description": "Blocks place review reminders, 'Rate and review' notifications, and post-visit review nudges.",
       "default": true,

@@ -3,15 +3,11 @@ package org.ungoogled.patches.maps.search
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import org.ungoogled.patches.maps.ui.mapsId
 import org.ungoogled.patches.shared.Constants.COMPATIBILITY_MAPS
 
 @Suppress("unused")
@@ -81,44 +77,6 @@ val hideVoiceAndLensButtonsPatch = bytecodePatch(
                 buildMethod.replaceInstruction(constIdx, "const/4 v$reg, 0x0")
             } else {
                 throw PatchException("Expected const/4 instruction before component init in $targetClass")
-            }
-        }
-
-        // 3. Also hide SearchView voice button if search_voice_btn is present in dex
-        val searchVoiceBtnId = try {
-            mapsId(ResourceType.ID, "search_voice_btn")
-        } catch (_: Exception) {
-            null
-        }
-
-        if (searchVoiceBtnId != null) {
-            var searchViewInit: MutableMethod? = null
-            classDefForEach { classDef ->
-                if (classDef.type.startsWith("Lorg/ungoogled/")) return@classDefForEach
-                for (method in classDef.methods) {
-                    if (method.name != "<init>") continue
-                    val instructions = method.implementation?.instructions ?: continue
-                    for (insn in instructions) {
-                        val lit = (insn as? NarrowLiteralInstruction)?.narrowLiteral ?: continue
-                        if (lit == searchVoiceBtnId) {
-                            searchViewInit = mutableClassDefBy(classDef.type).methods.first {
-                                it.name == method.name && it.parameterTypes == method.parameterTypes
-                            }
-                            return@classDefForEach
-                        }
-                    }
-                }
-            }
-
-            searchViewInit?.let { method ->
-                val instructions = method.implementation!!.instructions.toList()
-                val idIdx = instructions.indexOfFirst {
-                    (it as? NarrowLiteralInstruction)?.narrowLiteral == searchVoiceBtnId
-                }
-                if (idIdx >= 0) {
-                    val reg = (instructions[idIdx] as OneRegisterInstruction).registerA
-                    method.replaceInstruction(idIdx, "const/4 v$reg, 0x0")
-                }
             }
         }
     }
